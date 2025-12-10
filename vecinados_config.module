@@ -17,7 +17,7 @@ function vecinados_config_form_user_form_alter(&$form, FormStateInterface $form_
 
   // Define the roles that should have the fields hidden.
   // Replace 'restricted_role' with the actual machine name of the role.
-  $restricted_roles = ['restricted_role', 'content_editor'];
+  $restricted_roles = ['restricted_role', 'content_editor', 'verified', 'authenticated'];
 
   // Check if the current user has any of the restricted roles.
   $has_restricted_role = !empty(array_intersect($restricted_roles, $roles));
@@ -28,10 +28,12 @@ function vecinados_config_form_user_form_alter(&$form, FormStateInterface $form_
   if ($has_restricted_role) {
     // Define the fields or groups to hide.
     // Use the machine name of the field or field group.
+    dsm($form);
     $fields_to_hide = [
-      'field_sensitive_data',
-      'field_internal_notes',
-      'group_admin_settings', // Example of a field group
+      'field_allow_following',
+      'field_user_embed_content_consent',
+      'email_notifications',
+      'profile_privacy'
     ];
 
     foreach ($fields_to_hide as $field_name) {
@@ -39,7 +41,7 @@ function vecinados_config_form_user_form_alter(&$form, FormStateInterface $form_
         // Hide the field/group by setting access to FALSE.
         $form[$field_name]['#access'] = FALSE;
       }
-      
+
       // If the field is inside a field group provided by field_group module,
       // it might be handled differently, but #access = FALSE usually works
       // for the top-level group element in the form array.
