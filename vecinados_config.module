@@ -1,0 +1,48 @@
+<?php
+
+/**
+ * @file
+ * Contains vecinados_config.module.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_FORM_ID_alter() for user_form.
+ */
+function vecinados_config_form_user_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Get the current user.
+  $current_user = \Drupal::currentUser();
+  $roles = $current_user->getRoles();
+
+  // Define the roles that should have the fields hidden.
+  // Replace 'restricted_role' with the actual machine name of the role.
+  $restricted_roles = ['restricted_role', 'content_editor'];
+
+  // Check if the current user has any of the restricted roles.
+  $has_restricted_role = !empty(array_intersect($restricted_roles, $roles));
+
+  // Alternatively, you can check if the user lacks a specific role (e.g., administrator).
+  // $is_admin = in_array('administrator', $roles);
+
+  if ($has_restricted_role) {
+    // Define the fields or groups to hide.
+    // Use the machine name of the field or field group.
+    $fields_to_hide = [
+      'field_sensitive_data',
+      'field_internal_notes',
+      'group_admin_settings', // Example of a field group
+    ];
+
+    foreach ($fields_to_hide as $field_name) {
+      if (isset($form[$field_name])) {
+        // Hide the field/group by setting access to FALSE.
+        $form[$field_name]['#access'] = FALSE;
+      }
+      
+      // If the field is inside a field group provided by field_group module,
+      // it might be handled differently, but #access = FALSE usually works
+      // for the top-level group element in the form array.
+    }
+  }
+}
