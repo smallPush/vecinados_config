@@ -28,7 +28,7 @@ function vecinados_config_form_user_form_alter(&$form, FormStateInterface $form_
   if ($has_restricted_role) {
     // Define the fields or groups to hide.
     // Use the machine name of the field or field group.
-    dsm($form);
+
     $fields_to_hide = [
       'field_allow_following',
       'field_user_embed_content_consent',
